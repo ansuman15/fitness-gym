@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "GymPro Bhubaneswar",
+  title: "Kaizen Fitness Studio",
   description:
-    "Coach-led strength, fat-loss, and conditioning gym in Bhubaneswar.",
+    "Kaizen Fitness Studio in Kalinga Nagar, Ghatikia, Bhubaneswar. Book a trial, call the desk, get directions, and explore membership options.",
 };
 
 export default function RootLayout({

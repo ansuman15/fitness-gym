@@ -4,7 +4,7 @@
 
 @font-face {
   font-family: "Bayon";
-  src: url("/gympro/fonts/bayon.woff2") format("woff2");
+  src: url("/kaizen/fonts/bayon.woff2") format("woff2");
   font-display: swap;
   font-style: normal;
   font-weight: 400;
@@ -12,7 +12,7 @@
 
 @font-face {
   font-family: "Urbanist";
-  src: url("/gympro/fonts/urbanist-400.woff2") format("woff2");
+  src: url("/kaizen/fonts/urbanist-400.woff2") format("woff2");
   font-display: swap;
   font-style: normal;
   font-weight: 400;
@@ -20,7 +20,7 @@
 
 @font-face {
   font-family: "Urbanist";
-  src: url("/gympro/fonts/urbanist-500.woff2") format("woff2");
+  src: url("/kaizen/fonts/urbanist-500.woff2") format("woff2");
   font-display: swap;
   font-style: normal;
   font-weight: 500;
@@ -28,7 +28,7 @@
 
 @font-face {
   font-family: "Urbanist";
-  src: url("/gympro/fonts/urbanist-600.woff2") format("woff2");
+  src: url("/kaizen/fonts/urbanist-600.woff2") format("woff2");
   font-display: swap;
   font-style: normal;
   font-weight: 600;
@@ -36,7 +36,7 @@
 
 @font-face {
   font-family: "Urbanist";
-  src: url("/gympro/fonts/urbanist-700.woff2") format("woff2");
+  src: url("/kaizen/fonts/urbanist-700.woff2") format("woff2");
   font-display: swap;
   font-style: normal;
   font-weight: 700;
@@ -175,8 +175,8 @@
   }
 
   ::selection {
-    background: #53f0b8;
-    color: #070915;
+    background: #78b7ff;
+    color: #10131b;
   }
 }
 
@@ -187,21 +187,45 @@
   }
 
   .marquee-track {
-    animation: gympro-marquee 28s linear infinite;
+    animation: kaizen-marquee 28s linear infinite;
   }
 
-  .gympro-photo {
-    filter: saturate(0.9) contrast(1.08) brightness(0.86);
+  .kaizen-photo {
+    filter: saturate(1.04) contrast(1.1) brightness(0.78);
+  }
+
+  .kaizen-card {
+    animation: kaizen-rise 700ms ease both;
+  }
+
+  .kaizen-lift {
+    transform: translateZ(0);
+  }
+
+  .kaizen-lift:hover {
+    box-shadow: 0 26px 80px rgba(27, 117, 208, 0.18);
   }
 }
 
-@keyframes gympro-marquee {
+@keyframes kaizen-marquee {
   from {
     transform: translate3d(0, 0, 0);
   }
 
   to {
     transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes kaizen-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
   }
 }
 
