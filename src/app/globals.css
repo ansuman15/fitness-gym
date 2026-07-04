@@ -4,7 +4,7 @@
 
 @font-face {
   font-family: "Bayon";
-  src: url("/kaizen/fonts/bayon.woff2") format("woff2");
+  src: url("/dk2more/fonts/bayon.woff2") format("woff2");
   font-display: swap;
   font-style: normal;
   font-weight: 400;
@@ -12,7 +12,7 @@
 
 @font-face {
   font-family: "Urbanist";
-  src: url("/kaizen/fonts/urbanist-400.woff2") format("woff2");
+  src: url("/dk2more/fonts/urbanist-400.woff2") format("woff2");
   font-display: swap;
   font-style: normal;
   font-weight: 400;
@@ -20,7 +20,7 @@
 
 @font-face {
   font-family: "Urbanist";
-  src: url("/kaizen/fonts/urbanist-500.woff2") format("woff2");
+  src: url("/dk2more/fonts/urbanist-500.woff2") format("woff2");
   font-display: swap;
   font-style: normal;
   font-weight: 500;
@@ -28,7 +28,7 @@
 
 @font-face {
   font-family: "Urbanist";
-  src: url("/kaizen/fonts/urbanist-600.woff2") format("woff2");
+  src: url("/dk2more/fonts/urbanist-600.woff2") format("woff2");
   font-display: swap;
   font-style: normal;
   font-weight: 600;
@@ -36,7 +36,7 @@
 
 @font-face {
   font-family: "Urbanist";
-  src: url("/kaizen/fonts/urbanist-700.woff2") format("woff2");
+  src: url("/dk2more/fonts/urbanist-700.woff2") format("woff2");
   font-display: swap;
   font-style: normal;
   font-weight: 700;
@@ -175,7 +175,7 @@
   }
 
   ::selection {
-    background: #78b7ff;
+    background: #c8ff00;
     color: #10131b;
   }
 }
@@ -186,28 +186,28 @@
     font-weight: 400;
   }
 
-  .marquee-track {
-    animation: kaizen-marquee 28s linear infinite;
+  .dk-marquee {
+    animation: dk-marquee 28s linear infinite;
   }
 
-  .kaizen-photo {
-    filter: saturate(1.04) contrast(1.1) brightness(0.78);
+  .dk-photo {
+    filter: saturate(1.08) contrast(1.08);
   }
 
-  .kaizen-card {
-    animation: kaizen-rise 700ms ease both;
+  .dk-stat {
+    animation: dk-rise 700ms ease both;
   }
 
-  .kaizen-lift {
+  .dk-lift {
     transform: translateZ(0);
   }
 
-  .kaizen-lift:hover {
-    box-shadow: 0 26px 80px rgba(27, 117, 208, 0.18);
+  .dk-lift:hover {
+    box-shadow: 0 26px 80px rgba(200, 255, 0, 0.16);
   }
 }
 
-@keyframes kaizen-marquee {
+@keyframes dk-marquee {
   from {
     transform: translate3d(0, 0, 0);
   }
@@ -217,7 +217,7 @@
   }
 }
 
-@keyframes kaizen-rise {
+@keyframes dk-rise {
   from {
     opacity: 0;
     transform: translate3d(0, 16px, 0);
@@ -234,7 +234,7 @@
     scroll-behavior: auto;
   }
 
-  .marquee-track {
+  .dk-marquee {
     animation: none;
   }
 }

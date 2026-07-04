@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Kaizen Fitness Studio",
+  title: "DK 2 MORE FITNESS | Khandagiri Gym Bhubaneswar",
   description:
-    "Kaizen Fitness Studio in Kalinga Nagar, Ghatikia, Bhubaneswar. Book a trial, call the desk, get directions, and explore membership options.",
+    "DK 2 MORE FITNESS in Khandagiribari, Khandagiri, Bhubaneswar. Call the desk, get directions, request a callback, and explore training options.",
 };
 
 export default function RootLayout({

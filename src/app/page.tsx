@@ -1,12 +1,12 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import {
   ArrowUpRight,
-  AtSign,
   CalendarDays,
   Check,
   ChevronDown,
+  Clock3,
   Dumbbell,
   HeartPulse,
   MapPin,
@@ -18,47 +18,51 @@ import {
   Star,
   Timer,
   Trophy,
-  Users,
+  Zap,
 } from "lucide-react";
 import Image from "next/image";
-import { BookingForm } from "@/components/kaizen/booking-form";
+import { BookingForm } from "@/components/dk2more/booking-form";
 
 const business = {
-  name: "Kaizen Fitness Studio",
-  shortName: "Kaizen",
-  phoneDisplay: "098270 78181",
-  phoneHref: "tel:+919827078181",
+  name: "DK 2 MORE FITNESS",
+  shortName: "DK 2 MORE",
+  category: "Gym in Bhubaneswar, Odisha",
+  phoneDisplay: "070080 60780",
+  phoneHref: "tel:+917008060780",
   whatsapp:
-    "https://wa.me/919827078181?text=I%20want%20to%20book%20a%20trial%20at%20Kaizen%20Fitness%20Studio",
-  instagram: "https://www.instagram.com/lb_kaizenstudio?igsh=MTgxNHVubmszOW0wdA==",
+    "https://wa.me/917008060780?text=I%20want%20to%20book%20a%20visit%20at%20DK%202%20MORE%20FITNESS",
   maps:
-    "https://www.google.com/maps/search/?api=1&query=Kaizen%20Fitness%20Studio%20456%20K3%20Kalinga%20Nagar%20Bhubaneswar",
+    "https://www.google.com/maps/search/?api=1&query=DK%202%20MORE%20FITNESS%201215%2F1397%20Khandagiribari%20Khandagiri%20Bhubaneswar",
   address:
-    "456, K3, Plot Number, Kalinga Nagar, Ghatikia, Bhubaneswar, Odisha 751029",
-  plusCode: "7Q86+F2 Bhubaneswar, Odisha",
+    "1215/1397, Khandagiribari, Khandagiri, Bhubaneswar, Odisha 751030",
+  area: "Khandagiribari, Khandagiri",
+  rating: "4.8",
+  reviews: "44",
+  closing: "10:30 pm",
+  popularTime: "7 pm usually a little busy",
+  typicalVisit: "1-2 hours",
 };
 
 const navItems = [
-  { label: "Home", href: "#" },
-  { label: "Studio", href: "#studio" },
-  { label: "Programs", href: "#programs" },
-  { label: "Membership", href: "#membership" },
+  { label: "Profile", href: "#profile" },
+  { label: "Training", href: "#training" },
+  { label: "Plans", href: "#plans" },
   { label: "Book", href: "#booking" },
   { label: "Contact", href: "#contact" },
 ];
 
 const dropdownItems = [
-  { label: "Quick Actions", href: "#actions" },
-  { label: "Schedule", href: "#schedule" },
-  { label: "Amenities", href: "#amenities" },
+  { label: "Photos", href: "#photos" },
+  { label: "Timing", href: "#timing" },
+  { label: "Reviews", href: "#reviews" },
   { label: "FAQs", href: "#faqs" },
 ];
 
 const heroStats = [
-  { value: "5.0", label: "Google rating" },
-  { value: "10 PM", label: "Google closing time" },
-  { value: "Kalinga", label: "Nagar studio" },
-  { value: "LGBTQ+", label: "Friendly space" },
+  { value: business.rating, label: "Google rating" },
+  { value: business.reviews, label: "Google reviews" },
+  { value: business.closing, label: "Profile closing time" },
+  { value: business.typicalVisit, label: "Typical visit" },
 ];
 
 const quickActions = [
@@ -69,110 +73,126 @@ const quickActions = [
     icon: Phone,
   },
   {
-    title: "Get directions",
-    copy: "Open Kaizen on Google Maps",
+    title: "Open directions",
+    copy: business.area,
     href: business.maps,
     icon: MapPin,
   },
   {
-    title: "DM on Instagram",
-    copy: "@lb_kaizenstudio",
-    href: business.instagram,
-    icon: AtSign,
-  },
-  {
-    title: "WhatsApp booking",
-    copy: "Ask for a trial slot",
+    title: "WhatsApp visit",
+    copy: "Ask for today's slots",
     href: business.whatsapp,
     icon: MessageCircle,
   },
+  {
+    title: "Late training",
+    copy: `Listed open until ${business.closing}`,
+    href: "#timing",
+    icon: Clock3,
+  },
 ];
 
-const programs = [
+const trainingZones = [
   {
     number: "01",
     title: "Strength Floor",
-    copy: "Barbell, dumbbell, machine, and cable work for members who want structured progress.",
+    copy: "Free weights, machines, benches, mirrors, and form-focused sets for muscle gain and everyday strength.",
+    icon: Dumbbell,
   },
   {
     number: "02",
-    title: "Cardio Conditioning",
-    copy: "Treadmills, cycles, and simple endurance plans for fat-loss and heart-health routines.",
+    title: "Cardio Push",
+    copy: "Simple conditioning blocks for fat-loss routines, warmups, heart health, and stamina building.",
+    icon: HeartPulse,
   },
   {
     number: "03",
-    title: "Beginner Reset",
-    copy: "Movement basics, form checks, and confidence-building sessions for first-time gym users.",
-  },
-];
-
-const memberships = [
-  {
-    name: "Trial Visit",
-    note: "Best first step",
-    features: ["Studio walkthrough", "Goal discussion", "Trainer guidance", "Membership help"],
+    title: "Group Energy",
+    copy: "A bright studio area for dance-fitness, Zumba-style sessions, and high-mood group movement.",
+    icon: Zap,
   },
   {
-    name: "Monthly Access",
-    note: "For daily routines",
-    features: ["Cardio and strength floor", "Flexible visit timing", "Desk support", "Progress check-ins"],
-  },
-  {
-    name: "Personal Plan",
-    note: "For focused change",
-    features: ["One-to-one coaching", "Workout progression", "Habit tracking", "Form corrections"],
-  },
-];
-
-const schedule = [
-  { time: "6:00 AM", label: "Cardio warm-up and treadmill floor" },
-  { time: "7:30 AM", label: "Strength circuit for office routines" },
-  { time: "6:00 PM", label: "Weight training and guided sets" },
-  { time: "8:00 PM", label: "Mobility, recovery, and light cardio" },
-];
-
-const amenities = [
-  {
-    icon: Dumbbell,
-    title: "Strength equipment",
-    copy: "Machines, benches, free weights, and floor support for everyday training.",
-  },
-  {
-    icon: Timer,
-    title: "Cardio zone",
-    copy: "Treadmills, cycles, and steady-state options in the front window area.",
-  },
-  {
+    number: "04",
+    title: "Trainer Support",
+    copy: "Goal checks, exercise selection, and one-to-one guidance for members who want a clearer plan.",
     icon: ShieldCheck,
-    title: "Welcoming space",
-    copy: "Listed as LGBTQ+ friendly on Google, with a member-first studio culture.",
+  },
+];
+
+const planCards = [
+  {
+    name: "First Visit",
+    note: "Best entry point",
+    features: ["Call or WhatsApp", "Walkthrough at Khandagiri", "Goal discussion", "Plan guidance"],
   },
   {
-    icon: Users,
-    title: "Desk support",
-    copy: "Call, WhatsApp, Instagram, or visit the Kalinga Nagar studio for current slots.",
+    name: "Daily Access",
+    note: "For routine training",
+    features: ["Strength and cardio floor", "Flexible gym rhythm", "Evening-friendly profile hours", "Member support"],
   },
+  {
+    name: "Coached Plan",
+    note: "For focused change",
+    features: ["Trainer-led sessions", "Form corrections", "Workout progression", "Habit check-ins"],
+  },
+];
+
+const timing = [
+  { time: "Morning", label: "Start with cardio, mobility, or lighter strength sessions." },
+  { time: "Evening", label: `${business.popularTime}; plan ahead for peak floor energy.` },
+  { time: "Late", label: `Google profile shows closing at ${business.closing}.` },
+];
+
+const reviewHighlights = [
+  "Members call out the gym environment and equipment quality.",
+  "Google lists a 4.8 rating from 44 reviews.",
+  "The profile notes people typically spend 1-2 hours here.",
 ];
 
 const faqs = [
   {
-    question: "Can I book a trial before joining?",
-    answer: "Yes. Use the booking form or WhatsApp the desk and Kaizen will call back with a slot.",
-  },
-  {
-    question: "Where is the studio?",
+    question: "Where is DK 2 MORE FITNESS?",
     answer: business.address,
   },
   {
-    question: "Is current pricing shown online?",
-    answer: "Membership pricing can change by plan and offer. The site routes visitors to the desk for current rates.",
+    question: "How do I confirm current pricing?",
+    answer:
+      "Call or WhatsApp the desk. Pricing can change by membership length, trainer support, and active offers.",
+  },
+  {
+    question: "Is this a unisex gym?",
+    answer:
+      "Public business listings describe DK 2 MORE FITNESS as a complete unisex gym. Call before visiting if you need a specific time or program.",
   },
 ];
 
-function SectionEyebrow({ children }: { children: React.ReactNode }) {
+const gallery = [
+  {
+    src: "/dk2more/profile-1.jpg",
+    alt: "DK 2 MORE FITNESS strength floor mirror area",
+    label: "Strength culture",
+  },
+  {
+    src: "/dk2more/profile-2.jpg",
+    alt: "Group training session inside DK 2 MORE FITNESS",
+    label: "Group sessions",
+  },
+  {
+    src: "/dk2more/profile-3.jpg",
+    alt: "Training floor and turf lane at DK 2 MORE FITNESS",
+    label: "Open floor",
+  },
+  {
+    src: "/dk2more/profile-4.jpg",
+    alt: "Dance fitness class at DK 2 MORE FITNESS",
+    label: "Dance energy",
+  },
+];
+
+function SectionEyebrow({ children }: { children: ReactNode }) {
   return (
-    <div className="mb-5 inline-flex items-center gap-3 text-sm font-bold uppercase text-[#2f7de1]">
-      <Sparkles className="size-5 text-[#d8171f]" aria-hidden="true" />
+    <div className="mb-5 inline-flex items-center gap-3 text-sm font-extrabold uppercase text-[#ff5b2e]">
+      <Sparkles className="size-5 text-[#c8ff00]" aria-hidden="true" />
       <span>{children}</span>
     </div>
   );
@@ -181,18 +201,16 @@ function SectionEyebrow({ children }: { children: React.ReactNode }) {
 function BrandMark() {
   return (
     <span className="inline-flex items-center gap-3" aria-label={`${business.name} home`}>
-      <span className="relative grid size-11 place-items-center overflow-hidden rounded-full bg-white text-[#10131b] shadow-[0_0_0_4px_rgba(255,255,255,0.08)]">
-        <span className="absolute inset-0 bg-[conic-gradient(from_140deg,#d8171f_0_33%,#ffffff_33%_66%,#1b75d0_66%_100%)]" />
-        <span className="relative grid size-7 place-items-center rounded-full bg-[#10131b] font-bayon text-xl text-white">
-          K
-        </span>
+      <span className="relative grid size-12 place-items-center overflow-hidden rounded-full border border-[#c8ff00]/55 bg-[#10110d] text-white shadow-[0_0_0_4px_rgba(200,255,0,0.12)]">
+        <span className="absolute inset-1 rounded-full border border-white/20" />
+        <span className="relative font-bayon text-3xl leading-none text-[#c8ff00]">DK</span>
       </span>
       <span>
         <span className="block font-bayon text-3xl uppercase leading-none text-white">
-          Kaizen
+          DK 2 MORE
         </span>
-        <span className="block text-[0.62rem] font-bold uppercase tracking-[0.24em] text-white/58">
-          Fitness Studio
+        <span className="block text-[0.62rem] font-extrabold uppercase text-[#c8ff00]">
+          Fitness
         </span>
       </span>
     </span>
@@ -202,14 +220,23 @@ function BrandMark() {
 function PrimaryLink({
   children,
   href = "#booking",
+  tone = "volt",
 }: {
-  children: React.ReactNode;
+  children: ReactNode;
   href?: string;
+  tone?: "volt" | "ghost";
 }) {
+  const classes =
+    tone === "volt"
+      ? "bg-[#c8ff00] text-[#10110d] shadow-[0_18px_55px_rgba(200,255,0,0.22)] hover:bg-[#ff5b2e] hover:text-white"
+      : "border border-white/28 text-white hover:border-[#c8ff00] hover:text-[#c8ff00]";
+
   return (
     <a
       href={href}
-      className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#d8171f] px-7 text-sm font-bold uppercase text-white shadow-[0_16px_50px_rgba(216,23,31,0.28)] transition hover:bg-[#1b75d0]"
+      target={href.startsWith("http") ? "_blank" : undefined}
+      rel={href.startsWith("http") ? "noopener" : undefined}
+      className={`inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-7 text-sm font-extrabold uppercase transition ${classes}`}
     >
       {children}
       <ArrowUpRight className="size-4" aria-hidden="true" />
@@ -222,10 +249,10 @@ export default function Home() {
   const [isMobileOpen, setIsMobileOpen] = useState(false);
 
   return (
-    <main className="min-h-screen overflow-hidden bg-[#10131b] text-white">
-      <header className="fixed left-0 right-0 top-0 z-50 border-b border-white/10 bg-[#10131b]/88 backdrop-blur-md">
+    <main className="min-h-screen overflow-hidden bg-[#10110d] text-white">
+      <header className="sticky left-0 right-0 top-0 z-50 border-b border-white/10 bg-[#10110d]/92 backdrop-blur-md">
         <div className="mx-auto flex h-20 max-w-[1320px] items-center justify-between px-4 sm:px-8">
-          <a href="#">
+          <a href="#" aria-label="Go to top">
             <BrandMark />
           </a>
 
@@ -234,7 +261,7 @@ export default function Home() {
               <a
                 key={item.label}
                 href={item.href}
-                className="text-sm font-semibold text-white/78 transition hover:text-[#78b7ff]"
+                className="text-sm font-bold text-white/78 transition hover:text-[#c8ff00]"
               >
                 {item.label}
               </a>
@@ -244,7 +271,7 @@ export default function Home() {
                 type="button"
                 aria-expanded={isMoreOpen}
                 aria-controls="desktop-more-menu"
-                className="flex cursor-pointer items-center gap-2 text-sm font-semibold text-white/78 transition hover:text-[#78b7ff]"
+                className="flex cursor-pointer items-center gap-2 text-sm font-bold text-white/78 transition hover:text-[#c8ff00]"
                 onClick={() => setIsMoreOpen((open) => !open)}
               >
                 More
@@ -256,13 +283,13 @@ export default function Home() {
               {isMoreOpen ? (
                 <div
                   id="desktop-more-menu"
-                  className="absolute right-0 top-9 w-56 rounded-[8px] border border-white/12 bg-[#171b27] p-2 shadow-2xl shadow-black/40"
+                  className="absolute right-0 top-9 w-56 rounded-[8px] border border-white/12 bg-[#191b15] p-2 shadow-2xl shadow-black/50"
                 >
                   {dropdownItems.map((item) => (
                     <a
                       key={item.label}
                       href={item.href}
-                      className="block rounded-[6px] px-4 py-3 text-sm font-semibold text-white/75 transition hover:bg-white/[0.06] hover:text-[#78b7ff]"
+                      className="block rounded-[6px] px-4 py-3 text-sm font-bold text-white/75 transition hover:bg-white/[0.06] hover:text-[#c8ff00]"
                       onClick={() => setIsMoreOpen(false)}
                     >
                       {item.label}
@@ -274,13 +301,13 @@ export default function Home() {
           </nav>
 
           <div className="hidden lg:block">
-            <PrimaryLink>Book Trial</PrimaryLink>
+            <PrimaryLink href={business.phoneHref}>Call Now</PrimaryLink>
           </div>
 
           <div className="relative lg:hidden">
             <button
               type="button"
-              className="inline-flex size-11 cursor-pointer items-center justify-center rounded-full border border-white/15 text-white"
+              className="inline-flex size-11 cursor-pointer items-center justify-center rounded-full border border-white/18 text-white"
               aria-label="Open menu"
               aria-expanded={isMobileOpen}
               aria-controls="mobile-menu"
@@ -291,13 +318,13 @@ export default function Home() {
             {isMobileOpen ? (
               <div
                 id="mobile-menu"
-                className="absolute right-0 top-14 w-[calc(100vw-2rem)] max-w-sm rounded-[8px] border border-white/12 bg-[#171b27] p-3 shadow-2xl shadow-black/50"
+                className="absolute right-0 top-14 w-[calc(100vw-2rem)] max-w-sm rounded-[8px] border border-white/12 bg-[#191b15] p-3 shadow-2xl shadow-black/50"
               >
                 {[...navItems, ...dropdownItems].map((item) => (
                   <a
                     key={item.label}
                     href={item.href}
-                    className="block rounded-[6px] px-4 py-3 text-base font-semibold text-white/82 transition hover:bg-white/[0.06] hover:text-[#78b7ff]"
+                    className="block rounded-[6px] px-4 py-3 text-base font-bold text-white/82 transition hover:bg-white/[0.06] hover:text-[#c8ff00]"
                     onClick={() => setIsMobileOpen(false)}
                   >
                     {item.label}
@@ -305,10 +332,10 @@ export default function Home() {
                 ))}
                 <a
                   href={business.phoneHref}
-                  className="mt-3 flex min-h-12 w-full min-w-0 items-center justify-center rounded-full bg-[#d8171f] px-4 text-center text-sm font-bold uppercase text-white"
+                  className="mt-3 flex min-h-12 w-full min-w-0 items-center justify-center rounded-full bg-[#c8ff00] px-4 text-center text-sm font-extrabold uppercase text-[#10110d]"
                   onClick={() => setIsMobileOpen(false)}
                 >
-                  Call Kaizen
+                  Call DK 2 MORE
                 </a>
               </div>
             ) : null}
@@ -316,352 +343,203 @@ export default function Home() {
         </div>
       </header>
 
-      <section className="relative min-h-[720px] pt-20">
+      <section className="relative overflow-hidden bg-[#10110d]">
         <div className="absolute inset-0">
-          <div
-            aria-hidden="true"
-            className="kaizen-photo absolute inset-0 bg-cover bg-center"
-            style={{ backgroundImage: "url('/kaizen/kaizen-profile.jpg')" }}
+          <Image
+            src="/dk2more/profile-1.jpg"
+            alt=""
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover object-[62%_40%] opacity-55 sm:opacity-70"
           />
-          <div className="absolute inset-0 bg-[linear-gradient(90deg,#10131b_0%,rgba(16,19,27,0.92)_35%,rgba(16,19,27,0.46)_68%,rgba(16,19,27,0.85)_100%)]" />
-          <div className="absolute inset-x-0 bottom-0 h-48 bg-gradient-to-t from-[#10131b] to-transparent" />
+          <div className="absolute inset-0 bg-[linear-gradient(90deg,#10110d_0%,rgba(16,17,13,0.9)_42%,rgba(16,17,13,0.42)_76%,#10110d_100%)]" />
+          <div className="absolute inset-0 bg-[repeating-linear-gradient(90deg,rgba(255,255,255,0.08)_0_1px,transparent_1px_82px)] opacity-30" />
         </div>
 
-        <div className="relative mx-auto grid min-h-[640px] max-w-[1320px] items-center gap-10 px-4 py-16 sm:px-8 lg:grid-cols-[0.94fr_1.06fr]">
-          <div className="max-w-[720px]">
-            <SectionEyebrow>Kalinga Nagar Gym</SectionEyebrow>
-            <h1 className="font-bayon text-[4rem] uppercase leading-[0.9] text-white sm:text-[6rem] lg:text-[8.2rem]">
-              Kaizen Fitness
-              <span className="block text-[#78b7ff]">Studio</span>
+        <div className="relative mx-auto max-w-[1320px] px-4 py-10 sm:px-8 sm:py-14 lg:py-16">
+          <div className="max-w-4xl">
+            <SectionEyebrow>{business.category}</SectionEyebrow>
+            <h1 className="max-w-3xl font-bayon text-6xl uppercase leading-[0.9] text-white sm:text-8xl lg:text-[8.8rem]">
+              DK 2 MORE{" "}
+              <span className="block text-[#c8ff00]">Fitness</span>
             </h1>
-            <p className="mt-6 max-w-xl text-base font-medium leading-7 text-[#f2e9dd] sm:text-lg">
-              A welcoming strength and cardio studio in Kalinga Nagar, Ghatikia.
-              Train with daily discipline, clear guidance, and a simple first-step booking.
+            <p className="mt-6 max-w-2xl text-base font-semibold leading-7 text-[#f5f2e8] sm:text-lg">
+              A Khandagiri training floor for strength, cardio, personal guidance, and
+              group-class energy, built around the Google-listed DK 2 MORE FITNESS profile.
             </p>
             <div className="mt-8 flex flex-wrap gap-4">
-              <PrimaryLink>Book Trial</PrimaryLink>
-              <a
-                href={business.maps}
-                target="_blank"
-                rel="noopener"
-                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-white/25 px-7 text-sm font-bold uppercase text-white transition hover:border-[#78b7ff] hover:text-[#78b7ff]"
-              >
+              <PrimaryLink href={business.phoneHref}>Call {business.phoneDisplay}</PrimaryLink>
+              <PrimaryLink href={business.maps} tone="ghost">
                 Directions
-                <MapPin className="size-4" aria-hidden="true" />
-              </a>
+              </PrimaryLink>
             </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-3 self-end sm:grid-cols-4 lg:grid-cols-2 lg:justify-self-end xl:grid-cols-4">
+          <div className="mt-9 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {heroStats.map((stat) => (
               <div
                 key={stat.label}
-                className="kaizen-card min-h-28 rounded-[8px] border border-white/14 bg-white/[0.07] px-4 py-5 backdrop-blur-sm sm:px-5 sm:py-6"
+                className="dk-stat min-h-28 rounded-[8px] border border-white/14 bg-[#10110d]/72 px-4 py-5 backdrop-blur-sm sm:px-5"
               >
-                <p className="font-bayon text-4xl leading-none text-[#ffffff] sm:text-5xl">
-                  {stat.value}
-                </p>
-                <p className="mt-2 text-xs font-semibold uppercase leading-5 text-white/70 sm:text-sm">
+                <p className="font-bayon text-5xl leading-none text-white">{stat.value}</p>
+                <p className="mt-2 text-xs font-extrabold uppercase leading-5 text-white/72">
                   {stat.label}
                 </p>
               </div>
             ))}
           </div>
         </div>
+      </section>
 
-        <div className="relative overflow-hidden border-y border-white/10 bg-white py-4 text-[#10131b]">
-          <div className="marquee-track flex w-max gap-10 font-bayon text-3xl uppercase">
-            {[
-              "Kaizen Fitness Studio",
-              "Kalinga Nagar",
-              "5.0 Google Rating",
-              "Cardio Floor",
-              "Strength Training",
-              "Beginner Friendly",
-              "Open Until 10 PM",
-              "Book Trial",
-              "Kaizen Fitness Studio",
-              "Kalinga Nagar",
-              "5.0 Google Rating",
-              "Cardio Floor",
-              "Strength Training",
-              "Beginner Friendly",
-              "Open Until 10 PM",
-              "Book Trial",
-            ].map((item, index) => (
-              <span key={`${item}-${index}`} className="inline-flex items-center gap-10">
-                {item}
-                <span className={index % 2 === 0 ? "text-[#d8171f]" : "text-[#1b75d0]"}>
-                  +
-                </span>
+      <section className="relative overflow-hidden border-y border-[#10110d]/15 bg-[#c8ff00] py-4 text-[#10110d]">
+        <div className="dk-marquee flex w-max gap-10 font-bayon text-3xl uppercase">
+          {[
+            "DK 2 MORE FITNESS",
+            "Khandagiribari",
+            "4.8 Google Rating",
+            "44 Google Reviews",
+            "Unisex Gym",
+            "Strength Floor",
+            "Group Energy",
+            "Open Until 10:30 PM",
+            "DK 2 MORE FITNESS",
+            "Khandagiribari",
+            "4.8 Google Rating",
+            "44 Google Reviews",
+            "Unisex Gym",
+            "Strength Floor",
+            "Group Energy",
+            "Open Until 10:30 PM",
+          ].map((item, index) => (
+            <span key={`${item}-${index}`} className="inline-flex items-center gap-10">
+              {item}
+              <span className={index % 2 === 0 ? "text-[#ff5b2e]" : "text-[#19b6ff]"}>
+                /
               </span>
-            ))}
-          </div>
+            </span>
+          ))}
         </div>
       </section>
 
-      <section id="studio" className="bg-[#10131b] py-20 sm:py-28">
-        <div className="mx-auto grid max-w-[1320px] items-center gap-10 px-4 sm:px-8 lg:grid-cols-[1fr_0.88fr]">
-          <div className="relative min-h-[430px] overflow-hidden rounded-[8px] bg-[#171b27] sm:min-h-[600px]">
-            <Image
-              src="/kaizen/kaizen-profile.jpg"
-              alt="Inside Kaizen Fitness Studio"
-              fill
-              sizes="(min-width: 1024px) 50vw, 100vw"
-              className="kaizen-photo object-cover object-center"
-            />
-            <div className="absolute left-5 top-5 rounded-[8px] bg-white px-5 py-4 text-[#10131b] sm:left-6 sm:top-6">
-              <p className="flex items-center gap-2 font-bayon text-4xl leading-none sm:text-5xl">
-                5.0
-                <Star className="size-7 fill-[#d8171f] text-[#d8171f]" aria-hidden="true" />
-              </p>
-              <p className="text-xs font-bold uppercase sm:text-sm">Google profile rating</p>
-            </div>
-          </div>
-
-          <div>
-            <SectionEyebrow>About Kaizen</SectionEyebrow>
-            <h2 className="font-bayon text-5xl uppercase leading-none sm:text-7xl">
-              A local studio built around small daily improvement.
-            </h2>
-            <p className="mt-6 max-w-xl text-lg leading-8 text-[#f2e9dd]">
-              Kaizen means continuous improvement. The website now reflects the real
-              Kalinga Nagar studio: bright floor, cardio machines, strength equipment,
-              and a simple path from discovery to trial booking.
-            </p>
-            <div className="mt-9 grid gap-4 sm:grid-cols-2">
-              <div className="rounded-[8px] border border-white/12 bg-white/[0.05] p-6">
-                <HeartPulse className="size-10 text-[#d8171f]" aria-hidden="true" />
-                <h3 className="mt-5 font-bayon text-4xl uppercase leading-none">
-                  Cardio Ready
-                </h3>
-              </div>
-              <div className="rounded-[8px] border border-white/12 bg-white/[0.05] p-6">
-                <Trophy className="size-10 text-[#78b7ff]" aria-hidden="true" />
-                <h3 className="mt-5 font-bayon text-4xl uppercase leading-none">
-                  Strength Focused
-                </h3>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section id="actions" className="bg-[#f6f0e7] py-20 text-[#10131b] sm:py-24">
-        <div className="mx-auto max-w-[1320px] px-4 sm:px-8">
-          <div className="grid gap-8 lg:grid-cols-[0.75fr_1.25fr] lg:items-end">
-            <div>
-              <p className="mb-4 text-sm font-bold uppercase text-[#d8171f]">Quick Actions</p>
-              <h2 className="font-bayon text-5xl uppercase leading-none sm:text-7xl">
-                What visitors can do
-              </h2>
-            </div>
-            <p className="max-w-2xl text-lg leading-8 text-[#444957] lg:justify-self-end">
-              The site now routes real users into useful next steps: call, directions,
-              Instagram, WhatsApp, trial booking, schedule review, and membership inquiry.
-            </p>
-          </div>
-
-          <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {quickActions.map((action) => {
-              const Icon = action.icon;
-              return (
-                <a
-                  key={action.title}
-                  href={action.href}
-                  target={action.href.startsWith("http") ? "_blank" : undefined}
-                  rel={action.href.startsWith("http") ? "noopener" : undefined}
-                  className="kaizen-lift rounded-[8px] border border-[#10131b]/10 bg-white p-6 shadow-[0_18px_60px_rgba(16,19,27,0.08)] transition hover:-translate-y-1 hover:border-[#1b75d0]/35"
-                >
-                  <Icon className="size-10 text-[#1b75d0]" aria-hidden="true" />
-                  <h3 className="mt-6 font-bayon text-4xl uppercase leading-none">{action.title}</h3>
-                  <p className="mt-3 text-sm font-semibold leading-6 text-[#555b68]">{action.copy}</p>
-                </a>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      <section id="programs" className="bg-[#171b27] py-20 sm:py-28">
-        <div className="mx-auto max-w-[1320px] px-4 sm:px-8">
-          <div className="grid gap-10 lg:grid-cols-[0.9fr_1fr] lg:items-end">
-            <div>
-              <SectionEyebrow>Programs</SectionEyebrow>
-              <h2 className="font-bayon text-5xl uppercase leading-none sm:text-7xl">
-                Training paths for Kalinga Nagar routines
-              </h2>
-            </div>
-            <p className="max-w-xl text-lg leading-8 text-[#c9c2ba] lg:justify-self-end">
-              Clear routes for members who want strength, cardio, fat-loss support, or
-              a low-pressure start inside a local studio.
-            </p>
-          </div>
-
-          <div className="mt-12 grid gap-4 sm:gap-5">
-            {programs.map((program) => (
+      <section className="bg-white py-12 text-[#10110d]">
+        <div className="mx-auto grid max-w-[1320px] gap-4 px-4 sm:grid-cols-2 sm:px-8 lg:grid-cols-4">
+          {quickActions.map((action) => {
+            const Icon = action.icon;
+            return (
               <a
-                key={program.number}
-                href="#booking"
-                className="group grid gap-6 rounded-[8px] border border-white/12 bg-[#10131b] p-6 transition hover:border-[#78b7ff]/70 hover:bg-[#202635] md:grid-cols-[120px_1fr_auto] md:items-center md:p-8"
+                key={action.title}
+                href={action.href}
+                target={action.href.startsWith("http") ? "_blank" : undefined}
+                rel={action.href.startsWith("http") ? "noopener" : undefined}
+                className="dk-lift rounded-[8px] border border-[#10110d]/10 bg-[#f4f5ef] p-5 transition hover:-translate-y-1 hover:border-[#ff5b2e]/50"
               >
-                <span className="font-bayon text-6xl leading-none text-[#d8171f]">
-                  {program.number}
-                </span>
-                <span>
-                  <span className="block font-bayon text-5xl uppercase leading-none">
-                    {program.title}
-                  </span>
-                  <span className="mt-3 block max-w-2xl text-base leading-7 text-[#c9c2ba]">
-                    {program.copy}
-                  </span>
-                </span>
-                <span className="inline-flex size-14 items-center justify-center rounded-full bg-white text-[#10131b] transition group-hover:bg-[#78b7ff]">
-                  <ArrowUpRight className="size-6" aria-hidden="true" />
-                </span>
+                <Icon className="size-9 text-[#ff5b2e]" aria-hidden="true" />
+                <h3 className="mt-5 font-bayon text-3xl uppercase leading-none">
+                  {action.title}
+                </h3>
+                <p className="mt-2 text-sm font-bold leading-6 text-[#4b5245]">
+                  {action.copy}
+                </p>
               </a>
-            ))}
-          </div>
+            );
+          })}
         </div>
       </section>
 
-      <section id="membership" className="relative overflow-hidden py-20 sm:py-28">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_20%,rgba(216,23,31,0.24),transparent_34%),radial-gradient(circle_at_82%_10%,rgba(27,117,208,0.24),transparent_32%),#10131b]" />
-        <div className="relative mx-auto max-w-[1320px] px-4 sm:px-8">
-          <div className="grid gap-10 lg:grid-cols-[0.72fr_1.28fr] lg:items-start">
-            <div>
-              <SectionEyebrow>Membership</SectionEyebrow>
-              <h2 className="font-bayon text-5xl uppercase leading-none sm:text-7xl">
-                Start with the right visit
-              </h2>
-              <p className="mt-5 max-w-md text-lg leading-8 text-[#c9c2ba]">
-                Kaizen can confirm current membership pricing at the desk, on call, or
-                on WhatsApp. The site keeps the first step simple: choose your goal and book.
-              </p>
-            </div>
+      <section id="profile" className="bg-[#f4f5ef] py-20 text-[#10110d] sm:py-24">
+        <div className="mx-auto grid max-w-[1320px] gap-12 px-4 sm:px-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
+          <div>
+            <p className="mb-4 text-sm font-extrabold uppercase text-[#ff5b2e]">
+              Google profile snapshot
+            </p>
+            <h2 className="font-bayon text-5xl uppercase leading-none sm:text-7xl">
+              Khandagiri gym with real local proof.
+            </h2>
+            <p className="mt-6 max-w-xl text-lg leading-8 text-[#3d4237]">
+              The business profile resolves to DK 2 MORE FITNESS at Khandagiribari,
+              Khandagiri. The site now mirrors the listed phone, address, rating,
+              review count, late closing time, and practical routes to call, WhatsApp,
+              or get directions.
+            </p>
 
-            <div className="grid gap-5 md:grid-cols-3">
-              {memberships.map((plan, index) => (
-                <article
-                  key={plan.name}
-                  className={`rounded-[8px] border p-7 ${
-                    index === 1
-                      ? "border-white bg-white text-[#10131b]"
-                      : "border-white/14 bg-[#171b27]/92 text-white"
-                  }`}
-                >
-                  <h3 className="font-bayon text-4xl uppercase leading-none">{plan.name}</h3>
-                  <p
-                    className={`mt-3 text-sm font-bold uppercase ${
-                      index === 1 ? "text-[#d8171f]" : "text-[#78b7ff]"
-                    }`}
-                  >
-                    {plan.note}
-                  </p>
-                  <ul className="mt-7 space-y-4">
-                    {plan.features.map((feature) => (
-                      <li key={feature} className="flex gap-3 text-sm font-semibold">
-                        <Check className="mt-0.5 size-5 shrink-0" aria-hidden="true" />
-                        <span>{feature}</span>
-                      </li>
-                    ))}
-                  </ul>
-                  <a
-                    href="#booking"
-                    className={`mt-8 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full text-sm font-bold uppercase transition ${
-                      index === 1
-                        ? "bg-[#d8171f] text-white hover:bg-[#1b75d0]"
-                        : "bg-white text-[#10131b] hover:bg-[#78b7ff]"
-                    }`}
-                  >
-                    Ask Kaizen
-                    <ArrowUpRight className="size-4" aria-hidden="true" />
-                  </a>
-                </article>
+            <div className="mt-9 grid gap-4 sm:grid-cols-3">
+              {[
+                ["Rating", business.rating],
+                ["Reviews", business.reviews],
+                ["Area", "Khandagiri"],
+              ].map(([label, value]) => (
+                <div key={label} className="rounded-[8px] border border-[#10110d]/12 bg-white p-5">
+                  <p className="font-bayon text-5xl leading-none text-[#10110d]">{value}</p>
+                  <p className="mt-2 text-xs font-extrabold uppercase text-[#5a6153]">{label}</p>
+                </div>
               ))}
             </div>
           </div>
 
-          <div className="mt-10 grid gap-6 lg:grid-cols-[0.7fr_1.3fr] lg:items-stretch">
-            <div className="rounded-[8px] border border-white/12 bg-white/[0.05] p-6">
-              <CalendarDays className="size-10 text-[#78b7ff]" aria-hidden="true" />
-              <h3 className="mt-5 font-bayon text-4xl uppercase leading-none">
-                Trial visit at Kalinga Nagar
-              </h3>
-              <p className="mt-4 text-sm leading-7 text-[#c9c2ba]">
-                Share your goal, preferred time, and contact number. The studio desk can
-                call back with a suitable slot and the current membership options.
-              </p>
-              <a
-                href={business.phoneHref}
-                className="mt-6 inline-flex text-sm font-bold uppercase text-[#78b7ff] hover:text-white"
+          <div id="photos" className="grid min-h-[520px] gap-3 sm:grid-cols-5 sm:grid-rows-6">
+            {gallery.map((photo, index) => (
+              <figure
+                key={photo.src}
+                className={`relative overflow-hidden rounded-[8px] bg-[#10110d] ${
+                  index === 0
+                    ? "min-h-[320px] sm:col-span-3 sm:row-span-6"
+                    : index === 1
+                      ? "min-h-[180px] sm:col-span-2 sm:row-span-2"
+                      : "min-h-[150px] sm:col-span-2 sm:row-span-2"
+                }`}
               >
-                Call {business.phoneDisplay}
-              </a>
-            </div>
-            <BookingForm />
-          </div>
-        </div>
-      </section>
-
-      <section id="schedule" className="bg-[#f6f0e7] py-20 text-[#10131b] sm:py-28">
-        <div className="mx-auto grid max-w-[1320px] gap-10 px-4 sm:px-8 lg:grid-cols-[0.86fr_1.14fr] lg:items-center">
-          <div>
-            <p className="mb-4 text-sm font-bold uppercase text-[#d8171f]">Schedule</p>
-            <h2 className="font-bayon text-5xl uppercase leading-none sm:text-7xl">
-              Choose a time that fits your day
-            </h2>
-            <p className="mt-6 max-w-xl text-lg leading-8 text-[#555b68]">
-              The profile showed Kaizen open with closing at 10 PM. These booking
-              preferences help the desk place visitors into practical morning or evening slots.
-            </p>
-          </div>
-
-          <div className="grid gap-4">
-            {schedule.map((slot) => (
-              <div
-                key={slot.time}
-                className="rounded-[8px] border border-[#10131b]/10 bg-white p-5 shadow-[0_16px_50px_rgba(16,19,27,0.08)] sm:flex sm:items-center sm:justify-between"
-              >
-                <p className="font-bayon text-4xl uppercase leading-none text-[#d8171f]">
-                  {slot.time}
-                </p>
-                <p className="mt-2 text-sm font-semibold text-[#555b68] sm:mt-0">{slot.label}</p>
-              </div>
+                <Image
+                  src={photo.src}
+                  alt={photo.alt}
+                  fill
+                  sizes={index === 0 ? "(min-width: 1024px) 45vw, 100vw" : "40vw"}
+                  className="object-cover"
+                />
+                <figcaption className="absolute bottom-3 left-3 rounded-full bg-[#c8ff00] px-3 py-1 text-xs font-extrabold uppercase text-[#10110d]">
+                  {photo.label}
+                </figcaption>
+              </figure>
             ))}
           </div>
         </div>
       </section>
 
-      <section id="amenities" className="relative overflow-hidden py-20 sm:py-28">
-        <div className="absolute inset-0">
-          <Image
-            src="/kaizen/kaizen-profile.jpg"
-            alt=""
-            fill
-            sizes="100vw"
-            className="kaizen-photo object-cover"
-          />
-          <div className="absolute inset-0 bg-[#10131b]/90" />
-        </div>
-        <div className="relative mx-auto max-w-[1320px] px-4 sm:px-8">
-          <div className="mb-12 max-w-3xl">
-            <SectionEyebrow>Amenities</SectionEyebrow>
-            <h2 className="font-bayon text-5xl uppercase leading-none sm:text-7xl">
-              A bright studio with practical equipment
-            </h2>
+      <section id="training" className="bg-[#10110d] py-20 sm:py-28">
+        <div className="mx-auto max-w-[1320px] px-4 sm:px-8">
+          <div className="grid gap-10 lg:grid-cols-[0.9fr_1fr] lg:items-end">
+            <div>
+              <SectionEyebrow>Training Mix</SectionEyebrow>
+              <h2 className="font-bayon text-5xl uppercase leading-none sm:text-7xl">
+                Built for more than one kind of member.
+              </h2>
+            </div>
+            <p className="max-w-xl text-lg leading-8 text-[#d6d9cc] lg:justify-self-end">
+              The design leans into the gym name: more strength, more energy,
+              more ways to start without guessing what to do on day one.
+            </p>
           </div>
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {amenities.map((item) => {
-              const Icon = item.icon;
+
+          <div className="mt-12 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+            {trainingZones.map((zone) => {
+              const Icon = zone.icon;
               return (
                 <article
-                  key={item.title}
-                  className="rounded-[8px] border border-white/12 bg-white/[0.07] p-6 backdrop-blur-sm"
+                  key={zone.number}
+                  className="dk-lift rounded-[8px] border border-white/12 bg-[#191b15] p-6 transition hover:-translate-y-1 hover:border-[#c8ff00]/65"
                 >
-                  <Icon className="size-10 text-[#78b7ff]" aria-hidden="true" />
-                  <h3 className="mt-5 font-bayon text-3xl uppercase leading-none">{item.title}</h3>
-                  <p className="mt-3 text-sm leading-6 text-[#c9c2ba]">{item.copy}</p>
+                  <div className="flex items-center justify-between gap-5">
+                    <span className="font-bayon text-5xl leading-none text-[#ff5b2e]">
+                      {zone.number}
+                    </span>
+                    <Icon className="size-10 text-[#c8ff00]" aria-hidden="true" />
+                  </div>
+                  <h3 className="mt-8 font-bayon text-4xl uppercase leading-none text-white">
+                    {zone.title}
+                  </h3>
+                  <p className="mt-4 text-sm font-semibold leading-7 text-[#d6d9cc]">
+                    {zone.copy}
+                  </p>
                 </article>
               );
             })}
@@ -669,19 +547,167 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="faqs" className="bg-[#171b27] py-20 sm:py-28">
+      <section id="plans" className="bg-[#ff5b2e] py-20 text-[#10110d] sm:py-28">
+        <div className="mx-auto grid max-w-[1320px] gap-10 px-4 sm:px-8 lg:grid-cols-[0.75fr_1.25fr] lg:items-start">
+          <div>
+            <p className="mb-4 text-sm font-extrabold uppercase text-white">Start options</p>
+            <h2 className="font-bayon text-5xl uppercase leading-none sm:text-7xl">
+              Pick the right first move.
+            </h2>
+            <p className="mt-6 max-w-md text-lg font-semibold leading-8">
+              Membership rates are best confirmed directly with the desk. This site
+              keeps the first step fast: call, WhatsApp, or request a callback.
+            </p>
+          </div>
+
+          <div className="grid gap-5 md:grid-cols-3">
+            {planCards.map((plan, index) => (
+              <article
+                key={plan.name}
+                className={`rounded-[8px] border p-7 ${
+                  index === 1
+                    ? "border-[#10110d] bg-[#10110d] text-white"
+                    : "border-[#10110d]/16 bg-white text-[#10110d]"
+                }`}
+              >
+                <h3 className="font-bayon text-4xl uppercase leading-none">{plan.name}</h3>
+                <p
+                  className={`mt-3 text-sm font-extrabold uppercase ${
+                    index === 1 ? "text-[#c8ff00]" : "text-[#ff5b2e]"
+                  }`}
+                >
+                  {plan.note}
+                </p>
+                <ul className="mt-7 space-y-4">
+                  {plan.features.map((feature) => (
+                    <li key={feature} className="flex gap-3 text-sm font-bold">
+                      <Check className="mt-0.5 size-5 shrink-0" aria-hidden="true" />
+                      <span>{feature}</span>
+                    </li>
+                  ))}
+                </ul>
+                <a
+                  href="#booking"
+                  className={`mt-8 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full text-sm font-extrabold uppercase transition ${
+                    index === 1
+                      ? "bg-[#c8ff00] text-[#10110d] hover:bg-white"
+                      : "bg-[#10110d] text-white hover:bg-[#c8ff00] hover:text-[#10110d]"
+                  }`}
+                >
+                  Request Callback
+                  <ArrowUpRight className="size-4" aria-hidden="true" />
+                </a>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section id="timing" className="bg-[#f4f5ef] py-20 text-[#10110d] sm:py-28">
+        <div className="mx-auto grid max-w-[1320px] gap-10 px-4 sm:px-8 lg:grid-cols-[0.86fr_1.14fr] lg:items-center">
+          <div>
+            <p className="mb-4 text-sm font-extrabold uppercase text-[#ff5b2e]">Timing</p>
+            <h2 className="font-bayon text-5xl uppercase leading-none sm:text-7xl">
+              Plan around the busy evening floor.
+            </h2>
+            <p className="mt-6 max-w-xl text-lg leading-8 text-[#3d4237]">
+              Google shows DK 2 MORE FITNESS as open with a listed closing time of
+              10:30 pm, and notes 7 pm is usually a little busy.
+            </p>
+          </div>
+
+          <div className="grid gap-4">
+            {timing.map((slot) => (
+              <div
+                key={slot.time}
+                className="rounded-[8px] border border-[#10110d]/10 bg-white p-5 shadow-[0_16px_55px_rgba(16,17,13,0.08)] sm:flex sm:items-center sm:justify-between sm:gap-6"
+              >
+                <p className="font-bayon text-4xl uppercase leading-none text-[#ff5b2e]">
+                  {slot.time}
+                </p>
+                <p className="mt-2 text-sm font-bold text-[#4b5245] sm:mt-0 sm:max-w-md">
+                  {slot.label}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section id="reviews" className="relative overflow-hidden bg-[#10110d] py-20 sm:py-28">
+        <div className="absolute inset-0">
+          <Image
+            src="/dk2more/profile-2.jpg"
+            alt=""
+            fill
+            sizes="100vw"
+            className="object-cover opacity-28"
+          />
+          <div className="absolute inset-0 bg-[#10110d]/82" />
+        </div>
+        <div className="relative mx-auto grid max-w-[1320px] gap-10 px-4 sm:px-8 lg:grid-cols-[0.75fr_1.25fr]">
+          <div>
+            <SectionEyebrow>Local Signals</SectionEyebrow>
+            <h2 className="font-bayon text-5xl uppercase leading-none sm:text-7xl">
+              The profile already has momentum.
+            </h2>
+          </div>
+          <div className="grid gap-4 md:grid-cols-3">
+            {reviewHighlights.map((item, index) => (
+              <article
+                key={item}
+                className="rounded-[8px] border border-white/12 bg-white/[0.07] p-6 backdrop-blur-sm"
+              >
+                {index === 0 ? (
+                  <Trophy className="size-10 text-[#c8ff00]" aria-hidden="true" />
+                ) : index === 1 ? (
+                  <Star className="size-10 fill-[#ff5b2e] text-[#ff5b2e]" aria-hidden="true" />
+                ) : (
+                  <Timer className="size-10 text-[#19b6ff]" aria-hidden="true" />
+                )}
+                <p className="mt-5 text-base font-bold leading-7 text-[#f4f5ef]">{item}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-[#191b15] py-20 sm:py-28">
+        <div className="mx-auto grid max-w-[1320px] gap-8 px-4 sm:px-8 lg:grid-cols-[0.7fr_1.3fr] lg:items-stretch">
+          <div className="rounded-[8px] border border-white/12 bg-[#10110d] p-6">
+            <CalendarDays className="size-10 text-[#c8ff00]" aria-hidden="true" />
+            <h2 className="mt-5 font-bayon text-5xl uppercase leading-none">
+              Book before the first set.
+            </h2>
+            <p className="mt-5 text-sm font-semibold leading-7 text-[#d6d9cc]">
+              Share your goal, phone number, and preferred training window. The callback
+              note is local to this page, while the call and WhatsApp links connect
+              directly to the listed DK 2 MORE FITNESS number.
+            </p>
+            <a
+              href={business.phoneHref}
+              className="mt-6 inline-flex text-sm font-extrabold uppercase text-[#c8ff00] hover:text-white"
+            >
+              Call {business.phoneDisplay}
+            </a>
+          </div>
+          <BookingForm />
+        </div>
+      </section>
+
+      <section id="faqs" className="bg-[#f4f5ef] py-20 text-[#10110d] sm:py-28">
         <div className="mx-auto grid max-w-[1320px] gap-10 px-4 sm:px-8 lg:grid-cols-[0.75fr_1.25fr]">
           <div>
-            <SectionEyebrow>FAQs</SectionEyebrow>
+            <p className="mb-4 text-sm font-extrabold uppercase text-[#ff5b2e]">FAQs</p>
             <h2 className="font-bayon text-5xl uppercase leading-none sm:text-7xl">
-              Useful answers before you visit
+              Useful details before visiting.
             </h2>
           </div>
           <div className="grid gap-4">
             {faqs.map((item) => (
               <details
                 key={item.question}
-                className="group rounded-[8px] border border-white/12 bg-[#10131b] p-5"
+                className="group rounded-[8px] border border-[#10110d]/12 bg-white p-5"
               >
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-bayon text-3xl uppercase leading-none [&::-webkit-details-marker]:hidden">
                   {item.question}
@@ -690,44 +716,35 @@ export default function Home() {
                     aria-hidden="true"
                   />
                 </summary>
-                <p className="mt-4 text-sm leading-7 text-[#c9c2ba]">{item.answer}</p>
+                <p className="mt-4 text-sm font-semibold leading-7 text-[#4b5245]">{item.answer}</p>
               </details>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="bg-white py-14 text-[#10131b] sm:py-16">
-        <div className="mx-auto flex max-w-[1320px] flex-col gap-8 px-4 sm:px-8 lg:flex-row lg:items-center lg:justify-between">
-          <h2 className="font-bayon text-5xl uppercase leading-none sm:text-7xl">
-            Book Kaizen before your first set
-            <span className="block text-[#d8171f]">then visit Kalinga Nagar</span>
-          </h2>
-          <PrimaryLink>Book Trial</PrimaryLink>
-        </div>
-      </section>
-
-      <footer id="contact" className="bg-[#10131b] py-16">
+      <section id="contact" className="bg-[#10110d] py-16">
         <div className="mx-auto grid max-w-[1320px] gap-10 px-4 sm:px-8 lg:grid-cols-[1.1fr_0.8fr_1fr_1fr]">
           <div>
             <BrandMark />
-            <p className="mt-6 max-w-sm text-base leading-7 text-[#c9c2ba]">
-              {business.name} is a Kalinga Nagar, Ghatikia gym with cardio,
-              strength equipment, phone booking, Instagram updates, and Google Maps directions.
+            <p className="mt-6 max-w-sm text-base leading-7 text-[#d6d9cc]">
+              DK 2 MORE FITNESS is listed as a Bhubaneswar gym in Khandagiribari,
+              Khandagiri, with phone booking, directions, late profile hours, and
+              member-friendly training options.
             </p>
           </div>
 
           <div>
-            <h3 className="font-bayon text-3xl uppercase text-[#78b7ff]">Studio</h3>
-            <ul className="mt-5 space-y-3 text-[#f2e9dd]">
+            <h3 className="font-bayon text-3xl uppercase text-[#c8ff00]">Studio</h3>
+            <ul className="mt-5 space-y-3 text-[#f4f5ef]">
               {[
-                ["Programs", "#programs"],
-                ["Membership", "#membership"],
-                ["Schedule", "#schedule"],
-                ["Book Trial", "#booking"],
+                ["Training", "#training"],
+                ["Plans", "#plans"],
+                ["Timing", "#timing"],
+                ["Book Visit", "#booking"],
               ].map(([item, href]) => (
                 <li key={item}>
-                  <a href={href} className="transition hover:text-[#78b7ff]">
+                  <a href={href} className="transition hover:text-[#c8ff00]">
                     {item}
                   </a>
                 </li>
@@ -736,50 +753,50 @@ export default function Home() {
           </div>
 
           <div>
-            <h3 className="font-bayon text-3xl uppercase text-[#78b7ff]">Profile</h3>
-            <dl className="mt-5 space-y-4 text-sm text-[#c9c2ba]">
-              <div className="flex justify-between gap-6 border-b border-white/20 pb-3">
+            <h3 className="font-bayon text-3xl uppercase text-[#c8ff00]">Profile</h3>
+            <dl className="mt-5 space-y-4 text-sm text-[#d6d9cc]">
+              <div className="flex justify-between gap-6 border-b border-white/18 pb-3">
                 <dt>Google rating</dt>
-                <dd>5.0</dd>
+                <dd>{business.rating}</dd>
               </div>
-              <div className="flex justify-between gap-6 border-b border-white/20 pb-3">
-                <dt>Status seen</dt>
-                <dd>Closes 10 PM</dd>
+              <div className="flex justify-between gap-6 border-b border-white/18 pb-3">
+                <dt>Reviews</dt>
+                <dd>{business.reviews}</dd>
               </div>
               <div className="flex justify-between gap-6">
-                <dt>Plus code</dt>
-                <dd>{business.plusCode}</dd>
+                <dt>Closes</dt>
+                <dd>{business.closing}</dd>
               </div>
             </dl>
           </div>
 
           <div>
-            <h3 className="font-bayon text-3xl uppercase text-[#78b7ff]">Contact</h3>
-            <ul className="mt-5 space-y-4 text-[#f2e9dd]">
+            <h3 className="font-bayon text-3xl uppercase text-[#c8ff00]">Contact</h3>
+            <ul className="mt-5 space-y-4 text-[#f4f5ef]">
               <li className="flex gap-3">
-                <Phone className="mt-0.5 size-5 text-[#d8171f]" aria-hidden="true" />
-                <a href={business.phoneHref} className="hover:text-[#78b7ff]">
+                <Phone className="mt-0.5 size-5 text-[#ff5b2e]" aria-hidden="true" />
+                <a href={business.phoneHref} className="hover:text-[#c8ff00]">
                   {business.phoneDisplay}
                 </a>
               </li>
               <li className="flex gap-3">
-                <AtSign className="mt-0.5 size-5 text-[#d8171f]" aria-hidden="true" />
+                <MessageCircle className="mt-0.5 size-5 text-[#ff5b2e]" aria-hidden="true" />
                 <a
-                  href={business.instagram}
+                  href={business.whatsapp}
                   target="_blank"
                   rel="noopener"
-                  className="hover:text-[#78b7ff]"
+                  className="hover:text-[#c8ff00]"
                 >
-                  @lb_kaizenstudio
+                  WhatsApp visit request
                 </a>
               </li>
               <li className="flex gap-3">
-                <MapPin className="mt-0.5 size-5 shrink-0 text-[#d8171f]" aria-hidden="true" />
+                <MapPin className="mt-0.5 size-5 shrink-0 text-[#ff5b2e]" aria-hidden="true" />
                 <a
                   href={business.maps}
                   target="_blank"
                   rel="noopener"
-                  className="hover:text-[#78b7ff]"
+                  className="hover:text-[#c8ff00]"
                 >
                   {business.address}
                 </a>
@@ -788,23 +805,23 @@ export default function Home() {
           </div>
         </div>
 
-        <div className="mx-auto mt-12 flex max-w-[1320px] flex-col gap-4 border-t border-white/12 px-4 pt-8 text-sm text-[#c9c2ba] sm:px-8 md:flex-row md:items-center md:justify-between">
+        <div className="mx-auto mt-12 flex max-w-[1320px] flex-col gap-4 border-t border-white/12 px-4 pt-8 text-sm text-[#d6d9cc] sm:px-8 md:flex-row md:items-center md:justify-between">
           <p>Copyright 2026 {business.name}. Built for local booking and discovery.</p>
           <div className="flex gap-6">
-            <a href={business.maps} target="_blank" rel="noopener" className="hover:text-[#78b7ff]">
+            <a href={business.maps} target="_blank" rel="noopener" className="hover:text-[#c8ff00]">
               Directions
             </a>
             <a
-              href={business.instagram}
+              href={business.whatsapp}
               target="_blank"
               rel="noopener"
-              className="hover:text-[#78b7ff]"
+              className="hover:text-[#c8ff00]"
             >
-              Instagram
+              WhatsApp
             </a>
           </div>
         </div>
-      </footer>
+      </section>
     </main>
   );
 }
